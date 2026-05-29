@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHasse | Diagrama de Hasse</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">LH</div>
+        <div>
+          <div>LearnHasse</div>
+          <small>Matemática Discreta</small>
+        </div>
+      </div>
+
+      <div class="top-meta">
+        <span class="pill">Relación de divisibilidad</span>
+        <span class="pill">Diagrama de Hasse</span>
+        <span class="pill">n &lt; 1000</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">◆ Construcción paso a paso</div>
+        <h1>Diagrama de Hasse para relación de divisibilidad</h1>
+        <p>
+          Ingresa un número natural, selecciona un subconjunto de divisores y observa cómo la relación completa
+          se transforma en un diagrama de Hasse correcto: con el elemento mínimo abajo y el máximo arriba.
+        </p>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="mini-title">Idea principal</div>
+        <div class="mini-text">
+          El programa elimina bucles reflexivos y conexiones transitivas para conservar solo relaciones directas de cobertura.
+        </div>
+
+        <ul class="hero-list">
+          <li><span class="check">✓</span> Pares ordenados</li>
+          <li><span class="check">✓</span> Matriz binaria</li>
+          <li><span class="check">✓</span> Hasse jerárquico</li>
+        </ul>
+      </aside>
+    </section>
+
+    <div class="layout">
+      <aside class="card controls">
+        <div class="card-head">
+          <div>
+            <h2>Entrada de datos</h2>
+            <p>Completa los campos y presiona procesar.</p>
+          </div>
+        </div>
+
+        <label for="nInput">Número natural n</label>
+        <div class="hint">Debe ser mayor que 0 y menor que 1000.</div>
+        <div class="input-wrap">
+          <span class="input-icon">#</span>
+          <input id="nInput" type="text" value="" placeholder="Ejemplo: 12" />
+        </div>
+
+        <label for="aInput">Subconjunto A</label>
+        <div class="hint">Escribe divisores separados por comas. Si lo dejas vacío, se usa A = D.</div>
+        <div class="input-wrap">
+          <span class="input-icon">{ }</span>
+          <input id="aInput" type="text" value="" placeholder="Ejemplo: 1,2,3,4,6,12" />
+        </div>
+
+        <div class="button-grid">
+          <button class="btn-primary" id="processBtn">Procesar</button>
+          <button class="btn-green" id="suggestBtn">Genera subconjunto sugerido</button>
+          <button class="btn-purple" id="fullDBtn">Usar A = D</button>
+          <button class="btn-red" id="clearBtn">Limpiar</button>
+        </div>
+
+        <div class="quick-note">
+          <strong>Tip de exposición:</strong> para explicar el proceso usa las pestañas:
+          relación completa, sin reflexividad, transitivas removidas y Hasse final.
+        </div>
+      </aside>
+
+      <main>
+        <section class="stats">
+          <article class="stat"><small>Divisores en D:</small><b id="statD">0</b></article>
+          <article class="stat"><small>Elementos en A:</small><b id="statA">0</b></article>
+          <article class="stat"><small>Pares en R:</small><b id="statR">0</b></article>
+          <article class="stat"><small>Aristas Hasse:</small><b id="statH">0</b></article>
+        </section>
+
+        <section class="card workspace">
+          <div class="section-head">
+            <div>
+              <h2 id="graphTitle">Proceso de construcción</h2>
+              <p>Observa cómo el grafo se simplifica hasta llegar al Hasse final.</p>
+            </div>
+            <div class="set-badge" id="setBadge">A = { }</div>
+          </div>
+
+          <div class="steps">
+            <button class="step active" data-step="0">1. Relación completa</button>
+            <button class="step" data-step="1">2. Sin reflexividad</button>
+            <button class="step" data-step="2">3. Transitivas removidas</button>
+            <button class="step" data-step="3">4. Hasse final</button>
+          </div>
+
+          <div class="graph-panel">
+            <svg id="graphSvg" viewBox="0 0 980 590" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+
+          <div class="explain" id="explainBox">
+            <strong>Relación completa:</strong> aquí se mostrarán las conexiones de divisibilidad cuando ingreses los datos.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <section class="results">
+      <article class="card workspace">
+        <div class="section-head">
+          <div>
+            <h2>Pares ordenados</h2>
+            <p>Relación R y aristas finales.</p>
+          </div>
+        </div>
+        <pre id="pairsOutput">Presiona Procesar para generar resultados.</pre>
+      </article>
+
+      <article class="card workspace">
+        <div class="section-head">
+          <div>
+            <h2>Matriz de relación</h2>
+            <p>1 indica divisibilidad; 0 indica que no existe relación.</p>
+          </div>
+        </div>
+        <div class="matrix-box" id="matrixOutput"></div>
+      </article>
+    </section>
+
+    <section class="application-case card">
+      <div class="application-header">
+        <span class="application-kicker">Contexto aplicado</span>
+        <h2>Aplicación del diagrama de Hasse en una malla de cursos</h2>
+        <p>
+          Este ejemplo muestra cómo la relación de divisibilidad puede representar dependencias no lineales,
+          como prerrequisitos dentro de una ruta de aprendizaje.
+        </p>
+      </div>
+
+      <div class="application-content">
+        <div class="mapping-card">
+          <h3>Ejemplo base</h3>
+          <p class="case-formula">
+            Tomando <strong>n = 12</strong> y
+            <strong>A = {1, 2, 3, 4, 6, 12}</strong>, imagina que cada divisor es un módulo de la malla:
+          </p>
+
+          <ul class="course-list">
+            <li><span>1</span><strong>Introducción a la universidad</strong></li>
+            <li><span>2</span><strong>Matemática Básica</strong></li>
+            <li><span>3</span><strong>Comunicación</strong></li>
+            <li><span>4</span><strong>Cálculo I</strong><em>requiere 2</em></li>
+            <li><span>6</span><strong>Estadística</strong><em>requiere 2 y 3</em></li>
+            <li><span>12</span><strong>Investigación Aplicada</strong><em>requiere 4 y 6</em></li>
+          </ul>
+        </div>
+
+        <div class="interpretation-card">
+          <h3>Interpretación</h3>
+          <p>
+            El diagrama de Hasse muestra exactamente qué cursos desbloquean a cuáles,
+            sin rutas redundantes.
+          </p>
+          <p>
+            Así, la relación de divisibilidad no es solo un ejercicio matemático:
+            es un modelo formal para representar cualquier sistema donde unos elementos
+            dependen de otros de forma no lineal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
